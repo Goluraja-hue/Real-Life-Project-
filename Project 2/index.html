@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Insta Like Button</title>
+     <link
+    href="https://cdn.jsdelivr.net/npm/remixicon@4.7.0/fonts/remixicon.css"
+    rel="stylesheet"
+/>
+    <style>
+        * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+        }
+        html,
+        body {
+                height: 100%;
+                width: 100%;
+        }
+        body {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #020202;
+        }
+        .container {
+            height: 400px;
+            width: 300px;
+            border-radius: 10px;
+            position: relative;
+            overflow: hidden;
+        }
+        .container img{
+            height: 100%;
+            width: 100%;
+            object-fit: cover;
+        }
+        .container i{
+            color: #faf9f9;
+            font-size: 70px;
+            position: absolute;
+            opacity: 0;
+            top: 65%;
+            left: 50%;
+            transform: translate(-50%,-50%) scale(0);
+            transition: all ease-in-out .8s;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <img src="photo.jpg" alt="">
+         <i class="ri-heart-fill"></i>
+    </div>
+</body>
+<script>
+    let con = document.querySelector(".container");
+    let like = document.querySelector("i");
+
+    con.addEventListener("dblclick",()=>{
+        like.style.opacity = .8;
+        like.style.transform = "translate(-50%,-50%) scale(1)";
+        setTimeout(() => {
+            like.style.opacity = 0;
+        }, 1000);
+        setTimeout(() => {
+            like.style.transform = "translate(-50%,-50%) scale(1)";
+        }, 2000);
+    })
+</script>
+</html>

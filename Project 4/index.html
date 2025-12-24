@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Multiple Image Hovering Animation</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        color: aliceblue;
+      }
+      html,
+      body {
+        height: 100%;
+        width: 100%;
+
+      }
+
+      main {
+          height: 100%;
+        width: 100%;
+        background-color: #000;
+        position: relative;
+      }
+      .elem {
+        width: 100%;
+        height: 120px;
+        border-bottom: 2px solid white;
+        display: flex;
+        align-items: center;
+        justify-content: flex-start;
+        position: relative;
+      }
+      h1 {
+        font-size: 8vw;
+        mix-blend-mode: difference;
+        z-index: 9;
+    }
+    .elem img {
+        width: 100px;
+        height: 100px;
+        object-fit: cover;
+        object-position: center;
+        border-radius: 50%;
+        opacity: 0;
+        position: fixed;
+        transition: all linear .3s;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <div  class="elem">
+        <h1>Marco Grosso</h1>
+        <img src="photo.jpg" alt="">
+      </div>
+      <div class="elem">
+        <h1>Hanna Lazar</h1>
+        <img
+          src="https://images.unsplash.com/photo-1764377977361-af5592eb0531?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHx0b3BpYy1mZWVkfDEyfDZzTVZqVExTa2VRfHxlbnwwfHx8fHw%3D"
+          alt=""
+        />
+      </div>
+      <div class="elem">
+        <h1>Pierre Lemos</h1>
+        <img
+          src="https://plus.unsplash.com/premium_photo-1764272323644-ff8a93ada0e2?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHx0b3BpYy1mZWVkfDIxfDZzTVZqVExTa2VRfHxlbnwwfHx8fHw%3D"
+          alt=""
+        />
+      </div>
+      <div class="elem">
+        <h1>Jonny Gios</h1>
+        <img
+          src="https://plus.unsplash.com/premium_photo-1764234871964-424a783970c5?w=1000&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHx0b3BpYy1mZWVkfDI1fDZzTVZqVExTa2VRfHxlbnwwfHx8fHw%3D"
+          alt=""
+        />
+      </div>
+      <div class="elem">
+        <h1>Michiel Annaert</h1>
+        <img
+          src="https://images.unsplash.com/photo-1764177235587-a1bbb7867627?q=80&w=1064&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
+          alt=""
+        />
+      </div>
+    </main>
+  </body>
+  <script>
+    let elem =document.querySelectorAll(".elem");
+
+    elem.forEach((val)=>{
+
+        val.addEventListener("mouseenter",()=>{
+            val.childNodes[3].style.opacity = 1;
+        });
+        val.addEventListener("mouseleave",()=>{
+            val.childNodes[3].style.opacity = 0;
+        });
+
+        val.addEventListener("mousemove",(dets)=>{
+            val.childNodes[3].style.left = dets.x + "px";
+            val.childNodes[3].style.top = dets.y + "px";
+        });
+    })
+    
+
+  </script>
+</html>
